@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MedSeguro — telemedicina fictícia com segurança aplicada.">
+  <meta name="theme-color" content="#0b6b69">
+  <title>MedSeguro — cuidado protegido</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <div class="page-glow page-glow-one" aria-hidden="true"></div>
+  <div class="page-glow page-glow-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="MedSeguro, página inicial">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="img">
+          <path d="M16 2.8 27 7v7.7c0 7.1-4.5 12.2-11 14.5-6.5-2.3-11-7.4-11-14.5V7l11-4.2Z"></path>
+          <path class="brand-cross" d="M14.1 9.3h3.8v4.3h4.3v3.8h-4.3v4.3h-3.8v-4.3H9.8v-3.8h4.3V9.3Z"></path>
+        </svg>
+      </span>
+      <span>Med<span>Seguro</span></span>
+    </a>
+    <div class="header-trust">
+      <span class="status-dot" aria-hidden="true"></span>
+      Ambiente didático protegido
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="authView" class="auth-layout" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-icon" aria-hidden="true">&#10022;</span>
+          Criptografia aplicada à saúde
+        </div>
+        <h1 id="heroTitle">Cuidado conectado.<br><em>Dados realmente protegidos.</em></h1>
+        <p class="hero-lead">
+          Uma experiência de telemedicina fictícia que transforma conceitos de segurança
+          em um fluxo simples para pacientes e profissionais.
+        </p>
+
+        <div class="feature-list" aria-label="Recursos de segurança">
+          <article class="feature-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3m-9 0h8a2 2 0 0 1 2 2v7H6v-7a2 2 0 0 1 2-2Z"></path><path d="M12 14v2"></path></svg>
+            </span>
+            <div><strong>AES-256-GCM</strong><span>Prontuários cifrados e autenticados</span></div>
+          </article>
+          <article class="feature-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m7 12 3 3 7-7"></path><circle cx="12" cy="12" r="9"></circle></svg>
+            </span>
+            <div><strong>Argon2id</strong><span>Senhas resistentes a ataques offline</span></div>
+          </article>
+          <article class="feature-item">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.8 7.8 7 9.5 4.2-1.7 7-5 7-9.5V6l-7-3Z"></path><path d="M9.5 12.2 11 14l3.8-4"></path></svg>
+            </span>
+            <div><strong>MFA para médicos</strong><span>Segundo fator TOTP com proteção contra replay</span></div>
+          </article>
+        </div>
+
+        <p class="lab-note">
+          <span aria-hidden="true">i</span>
+          Laboratório educacional — utilize somente dados fictícios.
+        </p>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <p class="mini-label">ÁREA SEGURA</p>
+          <h2 id="authTitle">Boas-vindas</h2>
+          <p id="authSubtitle">Entre para acessar seu espaço de cuidado.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Acesso">
+          <button id="loginTab" class="auth-tab active" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Entrar</button>
+          <button id="registerTab" class="auth-tab" type="button" role="tab" aria-selected="false" aria-controls="registerForm">Criar conta</button>
+        </div>
+
+        <form id="loginForm" class="auth-form" autocomplete="on">
+          <div class="field">
+            <label for="loginEmail">E-mail</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">@</span>
+              <input id="loginEmail" name="email" type="email" placeholder="voce@exemplo.test" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="loginPassword">Senha</label>
+              <span>mín. 12 caracteres</span>
+            </div>
+            <div class="input-wrap">
+              <span class="input-icon lock-icon" aria-hidden="true">&#9670;</span>
+              <input id="loginPassword" name="password" type="password" placeholder="Sua senha segura" autocomplete="current-password" minlength="12" required>
+              <button class="password-toggle" type="button" data-toggle-password="loginPassword" aria-label="Mostrar senha">Mostrar</button>
+            </div>
+          </div>
+          <div id="totpField" class="field totp-field" hidden>
+            <label for="loginTotp">Código do autenticador</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">#</span>
+              <input id="loginTotp" name="totp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+            </div>
+            <p class="field-help">Sua conta médica exige o segundo fator.</p>
+          </div>
+          <p id="loginError" class="form-error" role="alert" hidden></p>
+          <button class="primary-button" type="submit">
+            <span>Entrar com segurança</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+
+        <form id="registerForm" class="auth-form" autocomplete="on" hidden>
+          <div class="field">
+            <label for="registerName">Nome</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">&#9675;</span>
+              <input id="registerName" name="name" type="text" placeholder="Seu nome fictício" autocomplete="name" minlength="2" maxlength="100" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="registerEmail">E-mail</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">@</span>
+              <input id="registerEmail" name="email" type="email" placeholder="voce@exemplo.test" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="registerPassword">Senha</label>
+              <span>mín. 12 caracteres</span>
+            </div>
+            <div class="input-wrap">
+              <span class="input-icon lock-icon" aria-hidden="true">&#9670;</span>
+              <input id="registerPassword" name="password" type="password" placeholder="Crie uma senha longa" autocomplete="new-password" minlength="12" maxlength="256" required>
+              <button class="password-toggle" type="button" data-toggle-password="registerPassword" aria-label="Mostrar senha">Mostrar</button>
+            </div>
+          </div>
+
+          <fieldset class="role-picker">
+            <legend>Como você usará o MedSeguro?</legend>
+            <label class="role-option">
+              <input type="radio" name="role" value="patient" checked>
+              <span class="role-radio"></span>
+              <span><strong>Paciente</strong><small>Acompanhar meus prontuários</small></span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="doctor">
+              <span class="role-radio"></span>
+              <span><strong>Profissional médico</strong><small>Criar prontuários com MFA</small></span>
+            </label>
+          </fieldset>
+
+          <p id="registerError" class="form-error" role="alert" hidden></p>
+          <button class="primary-button" type="submit">
+            <span>Criar conta protegida</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+
+        <div class="privacy-caption">
+          <span aria-hidden="true">&#8961;</span>
+          Sessão curta · Cookie HttpOnly · SameSite Strict
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="dashboard" aria-labelledby="dashboardTitle" hidden>
+      <header class="dashboard-header">
+        <div>
+          <div class="dashboard-kicker">PAINEL MEDSEGURO</div>
+          <h1 id="dashboardTitle">Olá, <span id="userFirstName"></span>.</h1>
+          <p id="dashboardSubtitle">Seus dados de saúde estão protegidos.</p>
+        </div>
+        <div class="account-actions">
+          <span id="roleBadge" class="role-badge"></span>
+          <button id="logoutButton" class="secondary-button" type="button">Sair</button>
+        </div>
+      </header>
+
+      <section id="mfaPanel" class="mfa-panel" hidden>
+        <div class="mfa-shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.8 7.8 7 9.5 4.2-1.7 7-5 7-9.5V6l-7-3Z"></path><path d="M9.5 12.2 11 14l3.8-4"></path></svg>
+        </div>
+        <div class="mfa-copy">
+          <p class="mini-label">ETAPA OBRIGATÓRIA</p>
+          <h2>Proteja sua conta médica com MFA</h2>
+          <p>Antes de acessar dados clínicos, conecte um autenticador compatível com TOTP.</p>
+          <button id="startMfaButton" class="primary-button compact" type="button">Configurar agora <span aria-hidden="true">&rarr;</span></button>
+          <div id="mfaInstructions" class="mfa-instructions" hidden>
+            <ol>
+              <li>Abra seu aplicativo autenticador e adicione uma chave manual.</li>
+              <li>Use o segredo abaixo e confirme com o código de 6 dígitos.</li>
+            </ol>
+            <div class="secret-box">
+              <code id="mfaSecret"></code>
+              <button id="copySecretButton" type="button">Copiar</button>
+            </div>
+            <form id="confirmMfaForm" class="mfa-confirm-form">
+              <label for="confirmTotp">Código atual</label>
+              <input id="confirmTotp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+              <button class="primary-button compact" type="submit">Ativar MFA</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div id="statsGrid" class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon teal" aria-hidden="true">&#9636;</span>
+          <div><span id="recordsCount" class="stat-value">0</span><span class="stat-label">Prontuários</span></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon blue" aria-hidden="true">&#9672;</span>
+          <div><span class="stat-value">AES-256</span><span class="stat-label">Cifragem de campo</span></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon green" aria-hidden="true">&#10003;</span>
+          <div><span id="sessionStatus" class="stat-value">Ativa</span><span class="stat-label">Sessão protegida</span></div>
+        </article>
+      </div>
+
+      <div id="doctorWorkspace" class="workspace-grid" hidden>
+        <section class="panel composer-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="mini-label">NOVO ATENDIMENTO</p>
+              <h2>Criar prontuário</h2>
+            </div>
+            <span class="panel-icon" aria-hidden="true">+</span>
+          </div>
+          <form id="recordForm" class="record-form">
+            <div class="field">
+              <label for="patientSelect">Paciente</label>
+              <select id="patientSelect" required>
+                <option value="">Selecione um paciente</option>
+              </select>
+              <p id="noPatientsHint" class="field-help" hidden>Cadastre uma conta de paciente em outra sessão para começar.</p>
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="recordText">Anotações clínicas fictícias</label>
+                <span id="recordCounter">0 / 10.000</span>
+              </div>
+              <textarea id="recordText" rows="7" maxlength="10000" placeholder="Registre observações, conduta e orientações fictícias..." required></textarea>
+            </div>
+            <button class="primary-button" type="submit">Cifrar e salvar prontuário <span aria-hidden="true">&rarr;</span></button>
+          </form>
+        </section>
+
+        <aside class="panel privacy-panel">
+          <div class="privacy-orbit" aria-hidden="true">
+            <span class="orbit-core">&#9670;</span>
+            <span class="orbit-dot dot-one"></span>
+            <span class="orbit-dot dot-two"></span>
+            <span class="orbit-dot dot-three"></span>
+          </div>
+          <p class="mini-label">PROTEÇÃO EM CAMADAS</p>
+          <h2>O texto claro nunca é armazenado.</h2>
+          <p>O conteúdo é cifrado com nonce aleatório e contexto autenticado antes de entrar no armazenamento.</p>
+          <ul class="check-list">
+            <li><span>&#10003;</span> Integridade verificada no acesso</li>
+            <li><span>&#10003;</span> Chave separada do prontuário</li>
+            <li><span>&#10003;</span> Médico vinculado ao registro</li>
+          </ul>
+        </aside>
+      </div>
+
+      <section id="patientWelcome" class="patient-welcome" hidden>
+        <div>
+          <p class="mini-label">SEU ESPAÇO DE CUIDADO</p>
+          <h2>Acompanhe seus registros com tranquilidade.</h2>
+          <p>Somente você e o profissional responsável pelo registro podem acessar o conteúdo decifrado.</p>
+        </div>
+        <div class="patient-lock" aria-hidden="true">&#8854;</div>
+      </section>
+
+      <section id="adminWorkspace" class="admin-workspace" hidden>
+        <div class="admin-grid">
+          <section class="panel admin-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="mini-label">CREDENCIAMENTO</p>
+                <h2>Médicos aguardando aprovação</h2>
+              </div>
+              <button id="refreshAdminButton" class="text-button" type="button">Atualizar <span aria-hidden="true">&#8635;</span></button>
+            </div>
+            <div id="pendingDoctorsList" class="approval-list" aria-live="polite"></div>
+            <div id="emptyDoctors" class="empty-state compact-empty">
+              <span class="empty-icon" aria-hidden="true">&#10003;</span>
+              <h3>Nenhuma solicitação pendente</h3>
+              <p>Novos cadastros médicos aparecerão aqui para conferência.</p>
+            </div>
+          </section>
+
+          <section class="panel admin-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="mini-label">AUDITORIA</p>
+                <h2>Eventos recentes</h2>
+              </div>
+              <span class="panel-icon" aria-hidden="true">&#9636;</span>
+            </div>
+            <div id="auditList" class="audit-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="recordsSection" class="records-section">
+        <div class="section-heading">
+          <div>
+            <p class="mini-label">HISTÓRICO PROTEGIDO</p>
+            <h2 id="recordsTitle">Prontuários recentes</h2>
+          </div>
+          <button id="refreshRecordsButton" class="text-button" type="button">Atualizar <span aria-hidden="true">&#8635;</span></button>
+        </div>
+        <div id="recordsList" class="records-list" aria-live="polite"></div>
+        <div id="emptyRecords" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">&#9636;</span>
+          <h3>Nenhum prontuário ainda</h3>
+          <p id="emptyRecordsText">Os registros aparecerão aqui com acesso protegido.</p>
+        </div>
+      </section>
+
+      <section class="security-strip" aria-label="Resumo da proteção">
+        <div><strong>Argon2id</strong><span>Proteção de senha</span></div>
+        <div><strong>JWT · 10 min</strong><span>Sessão de curta duração</span></div>
+        <div><strong>TOTP</strong><span>Segundo fator médico</span></div>
+        <div><strong>AES-GCM</strong><span>Sigilo e integridade</span></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>MedSeguro · Oficina de Criptografia Aplicada · TADS/IFPI</p>
+    <p>Todos os dados desta demonstração devem ser fictícios.</p>
+  </footer>
+
+  <dialog id="recordDialog" class="record-dialog">
+    <div class="dialog-head">
+      <div>
+        <p class="mini-label">PRONTUÁRIO DECIFRADO</p>
+        <h2 id="dialogTitle">Detalhes do registro</h2>
+      </div>
+      <button id="closeDialogButton" class="dialog-close" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <dl class="record-metadata">
+      <div><dt>Paciente</dt><dd id="dialogPatient"></dd></div>
+      <div><dt>Profissional</dt><dd id="dialogDoctor"></dd></div>
+      <div><dt>Criado em</dt><dd id="dialogDate"></dd></div>
+    </dl>
+    <div class="record-content">
+      <span>Conteúdo clínico fictício</span>
+      <p id="dialogText"></p>
+    </div>
+    <p class="dialog-security"><span aria-hidden="true">&#10003;</span> Integridade AES-GCM verificada antes da exibição.</p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

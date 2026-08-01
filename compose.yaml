@@ -1,0 +1,118 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: medseguro
+      POSTGRES_USER: medseguro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medseguro -d medseguro"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [backend]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [backend]
+    restart: unless-stopped
+
+  vault:
+    image: hashicorp/vault:1.19
+    cap_add: [IPC_LOCK]
+    environment:
+      VAULT_ADDR: http://127.0.0.1:8200
+      VAULT_DEV_ROOT_TOKEN_ID: ${VAULT_DEV_ROOT_TOKEN_ID:-medseguro-local-root}
+      VAULT_DEV_LISTEN_ADDRESS: 0.0.0.0:8200
+    command: ["server", "-dev"]
+    healthcheck:
+      test: ["CMD", "vault", "status"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [backend]
+    restart: unless-stopped
+
+  vault-init:
+    image: hashicorp/vault:1.19
+    environment:
+      VAULT_ADDR: http://vault:8200
+      VAULT_TOKEN: ${VAULT_DEV_ROOT_TOKEN_ID:-medseguro-local-root}
+      VAULT_RECORD_KEY: ${VAULT_RECORD_KEY:-medseguro-records}
+      VAULT_MFA_KEY: ${VAULT_MFA_KEY:-medseguro-mfa}
+    volumes:
+      - ./infra/vault-init.sh:/vault-init.sh:ro
+      - vault_shared:/vault/shared
+    entrypoint: ["/bin/sh", "/vault-init.sh"]
+    depends_on:
+      vault:
+        condition: service_healthy
+    networks: [backend]
+    restart: "no"
+
+  app:
+    build: .
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      JWT_SECRET: ${JWT_SECRET:?gere uma chave de 32 bytes em Base64}
+      COOKIE_SECRET: ${COOKIE_SECRET:?gere uma chave de 32 bytes em Base64}
+      AUDIT_HMAC_KEY: ${AUDIT_HMAC_KEY:?gere uma chave de 32 bytes em Base64}
+      DATABASE_URL: postgresql://medseguro:${POSTGRES_PASSWORD}@postgres:5432/medseguro
+      DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE:-10}
+      REDIS_URL: redis://redis:6379
+      VAULT_ADDR: http://vault:8200
+      VAULT_TOKEN_FILE: /vault/shared/app-token
+      VAULT_RECORD_KEY: ${VAULT_RECORD_KEY:-medseguro-records}
+      VAULT_MFA_KEY: ${VAULT_MFA_KEY:-medseguro-mfa}
+      REQUIRE_DOCTOR_APPROVAL: "true"
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?defina ADMIN_EMAIL no .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?defina ADMIN_PASSWORD com 12+ caracteres}
+    volumes:
+      - vault_shared:/vault/shared:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 8s
+      timeout: 4s
+      retries: 15
+      start_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      vault-init:
+        condition: service_completed_successfully
+    networks: [frontend, backend]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports: ["443:443", "80:80"]
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    networks: [frontend]
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  frontend:
+  backend:
+    internal: true
+
+volumes:
+  caddy_data:
+  postgres_data:
+  vault_shared:
